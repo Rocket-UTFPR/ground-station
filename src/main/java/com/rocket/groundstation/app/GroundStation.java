@@ -43,6 +43,6 @@ public class GroundStation {
                         new DesktopNav(settings)
                 );
                 mainController.start();
-        });        
+        });
     }
 }
