@@ -25,21 +25,6 @@ public class SerialReader implements Runnable{
     public void run() {   
         port.openPort();
         
-//        byte[] buffer = new byte[5];
-//        
-//        buffer[0] = 'o';
-//        buffer[1] = 'l';
-//        buffer[2] = 'a';
-//        
-//        new Thread(()->{
-//            while(true){
-//                port.writeBytes(buffer, buffer.length);    
-//                try {
-//                    TimeUnit.SECONDS.sleep(1);
-//                } catch (InterruptedException ex) {}
-//            }
-//        }).start();
-        
         try {
             while(true){
                 byte[] readBuffer = new byte[bufferSize];

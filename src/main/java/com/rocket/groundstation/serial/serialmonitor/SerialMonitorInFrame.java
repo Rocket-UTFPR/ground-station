@@ -2,6 +2,7 @@ package com.rocket.groundstation.serial.serialmonitor;
 
 import java.awt.event.ActionListener;
 import java.awt.event.ItemListener;
+import java.awt.event.KeyListener;
 import javax.swing.JOptionPane;
 import javax.swing.event.PopupMenuListener;
 import javax.swing.text.DefaultCaret;
@@ -15,6 +16,7 @@ public class SerialMonitorInFrame extends javax.swing.JInternalFrame {
         initComponents();
         
         clearSerialBt.addActionListener((e)->{serialTa.setText(null);});
+        clearSerialInputBt.addActionListener((e)->{serialInputTa.setText(null);});
     }
     
     @SuppressWarnings("unchecked")
@@ -35,8 +37,6 @@ public class SerialMonitorInFrame extends javax.swing.JInternalFrame {
         inputLb = new javax.swing.JLabel();
         inputTf = new javax.swing.JTextField();
         endCharCb = new javax.swing.JComboBox<>();
-        inputBaudCb = new javax.swing.JComboBox<>();
-        inputPortsCb = new javax.swing.JComboBox<>();
         clearSerialInputBt = new javax.swing.JButton();
         delaySp = new javax.swing.JSpinner();
 
@@ -62,7 +62,7 @@ public class SerialMonitorInFrame extends javax.swing.JInternalFrame {
         clearSerialBt.setText("❌");
         clearSerialBt.setToolTipText("Limpar");
 
-        serialReadTb.setText("Iniciar leitura");
+        serialReadTb.setText("Abrir porta");
 
         autoScrollTb.setSelected(true);
         autoScrollTb.setText("⏬");
@@ -76,16 +76,9 @@ public class SerialMonitorInFrame extends javax.swing.JInternalFrame {
 
         inputLb.setText("Entrada:");
 
-        endCharCb.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "LF", "Nenhum", "Hex" }));
+        endCharCb.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "LF", "Nenhum", "Hex", "Dec" }));
         endCharCb.setSelectedItem("LF");
-        endCharCb.setToolTipText("End char ou entrada hex");
-
-        inputBaudCb.setModel(new javax.swing.DefaultComboBoxModel<>(new Integer[] { 4800, 9600, 19200, 38400, 57600, 115200 }));
-        inputBaudCb.setSelectedItem(115200);
-        inputBaudCb.setToolTipText("Baud Rate");
-        inputBaudCb.setMaximumSize(new java.awt.Dimension(110, 32767));
-
-        inputPortsCb.setToolTipText("Porta");
+        endCharCb.setToolTipText("End char ou tipo de entrada");
 
         clearSerialInputBt.setText("❌");
         clearSerialInputBt.setToolTipText("Limpar");
@@ -105,14 +98,14 @@ public class SerialMonitorInFrame extends javax.swing.JInternalFrame {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(serialReadTb)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 268, Short.MAX_VALUE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 275, Short.MAX_VALUE)
                                 .addComponent(baudLb))
                             .addComponent(portLb))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(baudCb, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, Short.MAX_VALUE)
+                                .addGap(18, 19, Short.MAX_VALUE)
                                 .addComponent(autoScrollTb)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(clearSerialBt))
@@ -123,15 +116,11 @@ public class SerialMonitorInFrame extends javax.swing.JInternalFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(inputLb)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(inputTf, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(inputTf, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(endCharCb, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(delaySp, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(inputBaudCb, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(inputPortsCb, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(delaySp, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(clearSerialInputBt)))
                 .addContainerGap())
@@ -157,21 +146,25 @@ public class SerialMonitorInFrame extends javax.swing.JInternalFrame {
                     .addComponent(inputLb)
                     .addComponent(inputTf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(endCharCb, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(inputBaudCb, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(inputPortsCb, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(clearSerialInputBt)
                     .addComponent(delaySp, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(serialSp1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(serialSp1)
                 .addGap(15, 15, 15))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    public void appendBytes(byte[] bytes){
+    public void serialTaAppendBytes(byte[] bytes){
         for(byte b : bytes){
             serialTa.append(String.valueOf((char) b));
+        }        
+    }
+    
+    public void serialInputTaAppendBytes(byte[] bytes){
+        for(byte b : bytes){
+            serialInputTa.append(String.valueOf((char) b));
         }        
     }
     
@@ -189,6 +182,10 @@ public class SerialMonitorInFrame extends javax.swing.JInternalFrame {
     
     public void serialReadTbSetText(String t){
         serialReadTb.setText(t);
+    }
+    
+    public void serialReadTbSetSelected(boolean selected){
+        serialReadTb.setSelected(selected);
     }
     
     public void updatePortsCb(String[] ports){
@@ -209,6 +206,18 @@ public class SerialMonitorInFrame extends javax.swing.JInternalFrame {
     public void portsCbSetEnabled(boolean enabled){
         portsCb.setEnabled(enabled);
     }                
+    
+    public String inputTfGetText(){
+        return inputTf.getText();
+    }
+    
+    public int endCharCbGetSelectedIndex(){
+        return endCharCb.getSelectedIndex();
+    }
+    
+    public int delaySpGetValue(){
+        return (int) delaySp.getValue();
+    }
     
     public void showErrorMsg(String msg, String title){        
         JOptionPane.showMessageDialog(
@@ -234,6 +243,10 @@ public class SerialMonitorInFrame extends javax.swing.JInternalFrame {
     public void addBaudCbListener(ItemListener il){
         baudCb.addItemListener(il);
     }
+    
+    public void addInputTfListener(KeyListener kl){
+        inputTf.addKeyListener(kl);
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JToggleButton autoScrollTb;
@@ -243,9 +256,7 @@ public class SerialMonitorInFrame extends javax.swing.JInternalFrame {
     private javax.swing.JButton clearSerialInputBt;
     private javax.swing.JSpinner delaySp;
     private javax.swing.JComboBox<String> endCharCb;
-    private javax.swing.JComboBox<Integer> inputBaudCb;
     private javax.swing.JLabel inputLb;
-    private javax.swing.JComboBox<String> inputPortsCb;
     private javax.swing.JTextField inputTf;
     private javax.swing.JLabel portLb;
     private javax.swing.JComboBox<String> portsCb;

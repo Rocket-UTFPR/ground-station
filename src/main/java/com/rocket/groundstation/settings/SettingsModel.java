@@ -24,6 +24,7 @@ public class SettingsModel {
     private int bufferSize;
     private int timeOutMode;
     private int readTimeOut;
+    private int writeTimeOut;
     
     //--------Map settings--------//
     @JsonProperty
@@ -49,6 +50,7 @@ public class SettingsModel {
         bufferSize = 38;
         timeOutMode = com.fazecast.jSerialComm.SerialPort.TIMEOUT_READ_BLOCKING;
         readTimeOut = 0;
+        writeTimeOut = 0;
         
         mapPath = "maps/mapa.map";
         renderThemePath = "maps/themes/Elevate.xml";
@@ -66,6 +68,7 @@ public class SettingsModel {
             @JsonProperty("bufferSize") int bufferSize,
             @JsonProperty("timeOutMode") int timeOutMode,
             @JsonProperty("readTimeOut") int readTimeOut,
+            @JsonProperty("writeTimeOut") int writeTimeOut,
             @JsonProperty("mapPath") String mapPath,
             @JsonProperty("renderThemePath") String renderThemePath,
             @JsonProperty("satRenderThemePath") String satRenderThemePath,
@@ -79,6 +82,7 @@ public class SettingsModel {
         this.bufferSize = bufferSize;
         this.timeOutMode = timeOutMode;
         this.readTimeOut = readTimeOut;
+        this.writeTimeOut = writeTimeOut;
         this.mapPath = mapPath;
         this.renderThemePath = renderThemePath;
         this.satRenderThemePath = satRenderThemePath;
@@ -114,6 +118,10 @@ public class SettingsModel {
 
     public int getReadTimeOut() {
         return readTimeOut;
+    }
+    
+    public int getWriteTimeOut() {
+        return writeTimeOut;
     }
     
     @JsonIgnore
@@ -201,6 +209,14 @@ public class SettingsModel {
         int old = this.readTimeOut;
         this.readTimeOut = readTimeOut;
         pcs.firePropertyChange("readTimeOut", old, readTimeOut);
+    }
+    
+    public void setWriteTimeOut(int writeTimeOut, boolean checkLastValue){
+        if(checkLastValue && writeTimeOut==this.writeTimeOut) return;
+        
+        int old = this.writeTimeOut;
+        this.writeTimeOut = writeTimeOut;
+        pcs.firePropertyChange("writeTimeOut", old, writeTimeOut);
     }
     
     public void addPropertyChangeListener(PropertyChangeListener listener) {

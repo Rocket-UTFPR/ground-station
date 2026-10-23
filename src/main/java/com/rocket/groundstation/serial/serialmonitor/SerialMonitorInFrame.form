@@ -34,7 +34,7 @@
                       <Group type="103" groupAlignment="1" attributes="0">
                           <Group type="102" alignment="1" attributes="0">
                               <Component id="serialReadTb" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace pref="268" max="32767" attributes="0"/>
+                              <EmptySpace pref="275" max="32767" attributes="0"/>
                               <Component id="baudLb" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <Component id="portLb" alignment="1" min="-2" max="-2" attributes="0"/>
@@ -43,7 +43,7 @@
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" attributes="0">
                               <Component id="baudCb" min="-2" pref="117" max="-2" attributes="0"/>
-                              <EmptySpace type="separate" max="32767" attributes="0"/>
+                              <EmptySpace type="separate" pref="19" max="32767" attributes="0"/>
                               <Component id="autoScrollTb" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="clearSerialBt" min="-2" max="-2" attributes="0"/>
@@ -57,16 +57,12 @@
                   <Component id="serialSp1" alignment="1" max="32767" attributes="0"/>
                   <Group type="102" alignment="0" attributes="0">
                       <Component id="inputLb" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="-2" max="-2" attributes="0"/>
-                      <Component id="inputTf" min="-2" pref="106" max="-2" attributes="0"/>
-                      <EmptySpace min="-2" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="inputTf" min="-2" pref="118" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
                       <Component id="endCharCb" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="-2" max="-2" attributes="0"/>
-                      <Component id="delaySp" min="-2" pref="74" max="-2" attributes="0"/>
-                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                      <Component id="inputBaudCb" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="-2" max="-2" attributes="0"/>
-                      <Component id="inputPortsCb" max="32767" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="delaySp" min="-2" pref="92" max="-2" attributes="0"/>
                       <EmptySpace max="32767" attributes="0"/>
                       <Component id="clearSerialInputBt" min="-2" max="-2" attributes="0"/>
                   </Group>
@@ -98,13 +94,11 @@
                   <Component id="inputLb" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="inputTf" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="endCharCb" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="inputBaudCb" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="inputPortsCb" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="clearSerialInputBt" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="delaySp" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace max="-2" attributes="0"/>
-              <Component id="serialSp1" min="-2" max="-2" attributes="0"/>
+              <EmptySpace min="-2" max="-2" attributes="0"/>
+              <Component id="serialSp1" max="32767" attributes="0"/>
               <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
           </Group>
       </Group>
@@ -169,7 +163,7 @@
     </Component>
     <Component class="javax.swing.JToggleButton" name="serialReadTb">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Iniciar leitura"/>
+        <Property name="text" type="java.lang.String" value="Abrir porta"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JToggleButton" name="autoScrollTb">
@@ -206,40 +200,12 @@
     <Component class="javax.swing.JComboBox" name="endCharCb">
       <Properties>
         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
-          <Connection code="new javax.swing.DefaultComboBoxModel&lt;&gt;(new String[] { &quot;LF&quot;, &quot;Nenhum&quot;, &quot;Hex&quot; })" type="code"/>
+          <Connection code="new javax.swing.DefaultComboBoxModel&lt;&gt;(new String[] { &quot;LF&quot;, &quot;Nenhum&quot;, &quot;Hex&quot;, &quot;Dec&quot; })" type="code"/>
         </Property>
         <Property name="selectedItem" type="java.lang.Object" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
           <Connection code="&quot;LF&quot;" type="code"/>
         </Property>
-        <Property name="toolTipText" type="java.lang.String" value="End char ou entrada hex"/>
-      </Properties>
-      <AuxValues>
-        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
-      </AuxValues>
-    </Component>
-    <Component class="javax.swing.JComboBox" name="inputBaudCb">
-      <Properties>
-        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
-          <Connection code="new javax.swing.DefaultComboBoxModel&lt;&gt;(new Integer[] { 4800, 9600, 19200, 38400, 57600, 115200 })" type="code"/>
-        </Property>
-        <Property name="selectedItem" type="java.lang.Object" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
-          <Connection code="115200" type="code"/>
-        </Property>
-        <Property name="toolTipText" type="java.lang.String" value="Baud Rate"/>
-        <Property name="maximumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-          <Dimension value="[110, 32767]"/>
-        </Property>
-      </Properties>
-      <AuxValues>
-        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;Integer&gt;"/>
-      </AuxValues>
-    </Component>
-    <Component class="javax.swing.JComboBox" name="inputPortsCb">
-      <Properties>
-        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-          <StringArray count="0"/>
-        </Property>
-        <Property name="toolTipText" type="java.lang.String" value="Porta"/>
+        <Property name="toolTipText" type="java.lang.String" value="End char ou tipo de entrada"/>
       </Properties>
       <AuxValues>
         <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
@@ -258,6 +224,9 @@
         </Property>
         <Property name="toolTipText" type="java.lang.String" value="Delay em ms"/>
       </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value=""/>
+      </AuxValues>
     </Component>
   </SubComponents>
 </Form>
