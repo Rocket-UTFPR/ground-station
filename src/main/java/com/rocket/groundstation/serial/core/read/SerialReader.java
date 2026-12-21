@@ -24,6 +24,7 @@ public class SerialReader implements Runnable{
     @Override
     public void run() {   
         port.openPort();
+        
         try {
             while(true){
                 byte[] readBuffer = new byte[bufferSize];
